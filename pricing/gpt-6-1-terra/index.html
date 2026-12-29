@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPT-6.1 Terra MCP 툴 스키마 토큰 비용 — 6개 서버 실측 기준</title>
+<meta name="description" content="GPT-6.1 Terra(입력 $1/1M, 캐시 $0.05/1M)으로 공개 MCP 서버 6개(툴 78개)를 붙였을 때 툴 스키마가 매 턴 먹는 토큰 21,494개와 월 입력 비용 $94.57을 서버별로 정리했습니다. 직접 재려면 무료 계산기.">
+<link rel="canonical" href="https://mcp-cost-audit.haenu.com/pricing/gpt-6-1-terra/">
+<meta property="og:title" content="GPT-6.1 Terra MCP 툴 스키마 토큰 비용 (실측)">
+<meta property="og:description" content="6개 공개 MCP 서버·78툴 실측 기준 GPT-6.1 Terra 월 입력 비용 $94.57.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mcp-cost-audit.haenu.com/pricing/gpt-6-1-terra/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7503255255011124" crossorigin="anonymous"></script>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--line:#e5e8ee;--ink:#16191f;--mute:#5c6470;--acc:#2563eb;--warn:#b45309;--bad:#b91c1c;--good:#047857}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header .wrap{padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-weight:800;text-decoration:none;color:var(--ink);font-size:18px}
+header nav a{color:var(--mute);text-decoration:none;font-size:14px;margin-left:14px}
+main{padding:26px 0 40px}
+h1{font-size:30px;line-height:1.28;margin:6px 0 10px;letter-spacing:-.02em}
+.lead{color:var(--mute);font-size:16px;max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+textarea{width:100%;min-height:180px;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.5;resize:vertical;background:#fbfcfe;color:var(--ink)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:12px 0}
+.field{flex:1 1 180px}
+input[type=number],select{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;background:#fff;color:var(--ink)}
+button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer}
+button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+button:hover{filter:brightness(1.05)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}
+.stat{background:#f1f5ff;border:1px solid #dbe4ff;border-radius:12px;padding:12px 14px}
+.stat .k{font-size:12px;color:var(--mute)}
+.stat .v{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.stat .s{font-size:12px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#fafbfd;font-weight:700;color:#374151}
+ul.issues{list-style:none;padding:0;margin:8px 0 0}
+ul.issues li{border:1px solid var(--line);border-left:4px solid var(--mute);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:#fff}
+ul.issues li.bad{border-left-color:var(--bad);background:#fff7f7}
+ul.issues li.warn{border-left-color:var(--warn);background:#fffbeb}
+ul.issues li.good{border-left-color:var(--good);background:#f6fef9}
+ul.issues li b{display:block}
+small, .mute{color:var(--mute)}
+h2{font-size:21px;margin:34px 0 8px}
+h3{font-size:16px;margin:18px 0 4px}
+.faq p{margin:4px 0 12px;color:#374151}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;font-size:13px;color:var(--mute)}
+code{background:#eef1f6;border-radius:5px;padding:1px 5px;font-size:12.5px}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--card:#151a21;--line:#252d38;--ink:#e8ecf2;--mute:#98a2b3;--acc:#5b8def}textarea{background:#0f141b;color:#e8ecf2}th{background:#182029}th,td{color:#d0d7e2}.stat{background:#16213a;border-color:#26365c}ul.issues li{background:#151a21}ul.issues li.bad{background:#2a1517}ul.issues li.warn{background:#2a2110}ul.issues li.good{background:#0f231b}code{background:#1e2733}select,input[type=number]{background:#0f141b;color:#e8ecf2}button.ghost{background:#151a21;color:#e8ecf2}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/">🧮 MCP 비용·보안 감사</a><nav><a href="/#tool">계산기</a><a href="/#pricing">모델별 단가</a><a href="/#security">보안 체크</a><a href="/measured/">실측표</a><a href="/pricing/gpt-6-1-terra/">GPT-6.1 Terra</a></nav></div></header>
+<main class="wrap">
+<h1>GPT-6.1 Terra · MCP 툴 스키마 토큰 비용</h1>
+<p class="lead">공개 npm MCP 서버 6개를 직접 실행해 받은 <code>tools/list</code> 응답(툴 78개, 툴 정의 JSON 85,970자 ≈ <b>21,494 토큰</b>)을 GPT-6.1 Terra 단가에 넣은 값입니다. 입력 <b>$1 / 1M</b>, 캐시 읽기 <b>$0.05 / 1M</b> (출처: developers.openai.com, 2026-12-30 확인).</p>
+<div class="card">
+<h2 style="margin-top:0">한 줄 요약</h2>
+<ul class="issues">
+<li class="warn"><b>6개 서버를 전부 붙이면 매 턴 21,494 토큰이 반복됩니다.</b> 하루 200턴 × 22일이면 GPT-6.1 Terra 입력 비용 <b>$94.57</b>(약 ₩130,512)입니다. 프롬프트 캐시가 매 턴 적중하면 $4.73.</li>
+<li class="good"><b>안 쓰는 서버를 끄면 그만큼 바로 빠집니다.</b> 툴 스키마는 그 툴을 호출하지 않아도 매 요청에 들어갑니다.</li>
+</ul>
+</div>
+<div class="card">
+<h2 style="margin-top:0">서버별 토큰·비용 (GPT-6.1 Terra)</h2>
+<table><thead><tr><th>서버</th><th>버전</th><th>툴</th><th>문자</th><th>토큰≈</th><th>턴당 입력</th><th>턴당 캐시</th><th>월 입력 (200턴×22일)</th></tr></thead><tbody>
+<tr><td>server-everything</td><td>2.5.1</td><td>16</td><td>25,711</td><td>6,428</td><td>$0.01</td><td>$0.00</td><td>$28.28 (₩39,031)</td></tr>
+<tr><td>server-memory</td><td>2.2.4</td><td>9</td><td>15,730</td><td>3,933</td><td>$0.00</td><td>$0.00</td><td>$17.31 (₩23,881)</td></tr>
+<tr><td>server-sequential-thinking</td><td>2.2.2</td><td>1</td><td>2,801</td><td>700</td><td>$0.00</td><td>$0.00</td><td>$3.08 (₩4,250)</td></tr>
+<tr><td>server-filesystem</td><td>2.6.0</td><td>18</td><td>22,758</td><td>5,690</td><td>$0.01</td><td>$0.00</td><td>$25.04 (₩34,550)</td></tr>
+<tr><td>server-github</td><td>0.6.2</td><td>26</td><td>15,854</td><td>3,964</td><td>$0.00</td><td>$0.00</td><td>$17.44 (₩24,069)</td></tr>
+<tr><td>server-slack</td><td>1.0.0</td><td>8</td><td>3,116</td><td>779</td><td>$0.00</td><td>$0.00</td><td>$3.43 (₩4,730)</td></tr>
+<tr><td><b>6개 합계</b></td><td></td><td><b>78</b></td><td><b>85,970</b></td><td><b>21,494</b></td><td>$0.02</td><td>$0.00</td><td><b>$94.57 (₩130,512)</b></td></tr>
+</tbody></table>
+<p class="mute"><small>토큰은 문자 수 ÷ 4 근사치이며 실제 토크나이저와 캐시 적중률에 따라 달라집니다. 월 비용은 캐시 미적용 입력 단가 기준입니다.</small></p>
+</div>
+<h2>내 설정으로 직접 재기</h2>
+<p><a href="/#tool">무료 계산기</a>에 <code>.mcp.json</code>이나 툴 스키마 JSON을 붙여넣으면 같은 방식으로 내 서버 조합의 토큰·월 비용과 평문 키·unpinned 실행·과도한 권한·숨은 지시 경고를 브라우저 안에서 보여줍니다. 데이터는 어디로도 전송되지 않습니다.</p>
+<h2>다른 모델 보기</h2>
+<ul class="issues"><li><a href="/pricing/claude-sonnet-5-6/">Claude Sonnet 5.6</a> — 입력 $2/1M, 6서버 기준 월 $189.15</li><li><a href="/pricing/claude-opus-5-6/">Claude Opus 5.6</a> — 입력 $4/1M, 6서버 기준 월 $378.29</li><li><a href="/pricing/claude-haiku-5-5/">Claude Haiku 5.5 (≤100k)</a> — 입력 $0.1/1M, 6서버 기준 월 $9.46</li><li><a href="/pricing/gpt-6-2-sol/">GPT-6.2 Sol</a> — 입력 $2/1M, 6서버 기준 월 $189.15</li><li><a href="/pricing/gpt-6-luna/">GPT-6 Luna</a> — 입력 $0.1/1M, 6서버 기준 월 $9.46</li><li><a href="/measured/">6개 공개 서버 실측표 원본</a></li></ul>
+<p class="mute"><small>단가는 developers.openai.com 공식 가격표에서 2026-12-30 확인한 값이며 바뀔 수 있습니다.</small></p>
+</main>
+<footer><div class="wrap">MCP 툴 스키마 토큰은 글자 수 ÷ 4 근사치입니다. 단가는 공식 가격표(platform.claude.com, developers.openai.com) 기준입니다.</div></footer>
+</body>
+</html>

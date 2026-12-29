@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mcp-cost-audit.haenu.com/sitemap.xml
