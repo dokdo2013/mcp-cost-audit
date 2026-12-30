@@ -34,6 +34,16 @@ Monthly figures use 200 turns × 22 working days. Token counts are estimated as 
 
 The root page is a client-side calculator: paste your own `tools/list` JSON and get its token cost, per-turn and monthly, for the same model price table. Nothing is uploaded.
 
+## Claude skill (free)
+
+- [skills/mcp-token-cost-security-audit](./skills/mcp-token-cost-security-audit/) — audits `.mcp.json` for token cost and plaintext-secret / unpinned-launcher / over-permissioned risk, with a zero-dependency Node script.
+
+```bash
+npx skills add dokdo2013/mcp-cost-audit
+```
+
+Paid ready-made skill bundle: https://skillhq.dev/skills/user_382f61e7/mcp-token-cost-security-audit
+
 ## Notes
 
 Prices are list prices read from vendor price pages on 2026-12-30. Re-check them before budgeting.
